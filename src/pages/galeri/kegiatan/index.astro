@@ -1,0 +1,233 @@
+
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+
+const photos = [
+  {
+    src: "/images/galeri/kegiatan/kegiatan-01.webp",
+    alt: "Dokumentasi kegiatan Masjid Jamik Al Muharram",
+  },
+  {
+    src: "/images/galeri/kegiatan/kegiatan-02.webp",
+    alt: "Dokumentasi kegiatan Masjid Jamik Al Muharram",
+  },
+  {
+    src: "/images/galeri/kegiatan/kegiatan-03.webp",
+    alt: "Dokumentasi kegiatan Masjid Jamik Al Muharram",
+  },
+  {
+    src: "/images/galeri/kegiatan/kegiatan-04.webp",
+    alt: "Dokumentasi kegiatan Masjid Jamik Al Muharram",
+  },
+];
+---
+
+<MainLayout
+  title="Dokumentasi Kegiatan | Galeri Masjid Jamik Al Muharram"
+  description="Dokumentasi kegiatan dan kebersamaan jamaah Masjid Jamik Al Muharram."
+>
+  <main class="bg-slate-50">
+
+    <!-- HERO -->
+    <section class="bg-emerald-950 px-5 py-14 text-center text-white sm:py-16">
+      <span class="text-sm font-bold uppercase tracking-widest text-amber-300">
+        Album Galeri
+      </span>
+
+      <h1 class="mt-4 text-3xl font-extrabold sm:text-4xl">
+        Dokumentasi Kegiatan Masjid
+      </h1>
+
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-emerald-100">
+        Kumpulan dokumentasi kegiatan dan kebersamaan
+        jamaah Masjid Jamik Al Muharram.
+      </p>
+    </section>
+
+    <!-- FOTO -->
+    <section class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">
+            Koleksi Foto
+          </h2>
+          <p class="mt-1 text-sm text-slate-500">
+            Pilih foto untuk melihat ukuran lebih besar.
+          </p>
+        </div>
+
+        <span class="rounded-full bg-emerald-100 px-4 py-2 text-sm font-bold text-emerald-800">
+          <i class="fa-regular fa-images mr-1"></i>
+          {photos.length} Foto
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {photos.map((photo, index) => (
+          <button
+            type="button"
+            class="gallery-item group overflow-hidden rounded-2xl bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+            data-index={index}
+            aria-label={`Perbesar foto ${index + 1}`}
+          >
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <div class="flex items-center justify-between px-4 py-3">
+              <span class="text-sm font-semibold text-slate-700">
+                Dokumentasi Kegiatan
+              </span>
+              <i class="fa-solid fa-magnifying-glass-plus text-emerald-700"></i>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href="/galeri/"
+          class="inline-flex items-center gap-2 rounded-full border border-emerald-800 px-6 py-3 text-sm font-bold text-emerald-900 transition hover:bg-emerald-900 hover:text-white"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          Kembali ke Daftar Album
+        </a>
+      </div>
+
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div
+      id="galleryLightbox"
+      class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/95 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pratinjau foto"
+    >
+      <button
+        id="closeLightbox"
+        type="button"
+        class="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20"
+        aria-label="Tutup foto"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <button
+        id="prevPhoto"
+        type="button"
+        class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:left-8"
+        aria-label="Foto sebelumnya"
+      >
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="flex max-h-full max-w-5xl flex-col items-center">
+        <img
+          id="lightboxImage"
+          src=""
+          alt=""
+          class="max-h-[78vh] max-w-full rounded-xl object-contain"
+        />
+        <p id="photoCounter" class="mt-4 text-sm font-semibold text-white/80"></p>
+      </div>
+
+      <button
+        id="nextPhoto"
+        type="button"
+        class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 sm:right-8"
+        aria-label="Foto berikutnya"
+      >
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+  </main>
+</MainLayout>
+
+<script>
+  const photos = [
+    {
+      src: "/images/galeri/kegiatan/kegiatan-01.webp",
+      alt: "Dokumentasi kegiatan Masjid Jamik Al Muharram",
+    },
+    {
+      src: "/images/galeri/kegiatan/kegiatan-02.webp",
+      alt: "Dokumentasi kegiatan Masjid Jamik Al Muharram",
+    },
+    {
+      src: "/images/galeri/kegiatan/kegiatan-03.webp",
+      alt: "Dokumentasi kegiatan Masjid Jamik Al Muharram",
+    },
+    {
+      src: "/images/galeri/kegiatan/kegiatan-04.webp",
+      alt: "Dokumentasi kegiatan Masjid Jamik Al Muharram",
+    },
+  ];
+
+  const lightbox = document.querySelector<HTMLDivElement>("#galleryLightbox");
+  const image = document.querySelector<HTMLImageElement>("#lightboxImage");
+  const counter = document.querySelector<HTMLParagraphElement>("#photoCounter");
+
+  let currentIndex = 0;
+
+  function showPhoto(index: number) {
+    if (!image || !counter) return;
+
+    currentIndex = (index + photos.length) % photos.length;
+    image.src = photos[currentIndex].src;
+    image.alt = photos[currentIndex].alt;
+    counter.textContent = `${currentIndex + 1} / ${photos.length}`;
+  }
+
+  function openPhoto(index: number) {
+    if (!lightbox) return;
+
+    showPhoto(index);
+    lightbox.classList.remove("hidden");
+    lightbox.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closePhoto() {
+    if (!lightbox) return;
+
+    lightbox.classList.add("hidden");
+    lightbox.classList.remove("flex");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".gallery-item").forEach((button) => {
+    button.addEventListener("click", () => {
+      openPhoto(Number(button.dataset.index));
+    });
+  });
+
+  document.querySelector("#closeLightbox")?.addEventListener("click", closePhoto);
+
+  document.querySelector("#prevPhoto")?.addEventListener("click", () => {
+    showPhoto(currentIndex - 1);
+  });
+
+  document.querySelector("#nextPhoto")?.addEventListener("click", () => {
+    showPhoto(currentIndex + 1);
+  });
+
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) closePhoto();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox || lightbox.classList.contains("hidden")) return;
+
+    if (event.key === "Escape") closePhoto();
+    if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
+    if (event.key === "ArrowRight") showPhoto(currentIndex + 1);
+  });
+</script>

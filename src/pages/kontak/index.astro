@@ -1,0 +1,145 @@
+
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+const alamat =
+  "Desa Bandar Khalipah, Kecamatan Percut Sei Tuan, Kabupaten Deli Serdang, Sumatera Utara";
+
+const mapsUrl =
+  "https://www.google.com/maps?q=3.602753083930093,98.74695740397391";
+
+const whatsappUrl = "https://wa.me/6281376344243";
+---
+
+<MainLayout
+  title="Kontak | Masjid Jamik Al Muharram"
+  description="Informasi alamat dan kontak Masjid Jamik Al Muharram, Desa Bandar Khalipah, Deli Serdang."
+>
+  <main class="bg-slate-50">
+
+    <!-- HERO -->
+    <section class="bg-emerald-950 px-5 py-16 text-center text-white sm:py-20">
+      <span class="text-sm font-bold uppercase tracking-widest text-amber-300">
+        Hubungi Kami
+      </span>
+
+      <h1 class="mt-4 text-3xl font-extrabold sm:text-5xl">
+        Kontak Masjid
+      </h1>
+
+      <p class="mx-auto mt-5 max-w-2xl text-sm leading-7 text-emerald-100 sm:text-base">
+        Silakan hubungi pengurus atau kunjungi Masjid Jamik Al Muharram.
+        Kami senang dapat terhubung dengan jamaah dan masyarakat.
+      </p>
+    </section>
+
+    <!-- INFORMASI KONTAK -->
+    <section class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+
+      <div class="mb-10 text-center">
+        <span class="text-sm font-bold uppercase tracking-widest text-emerald-700">
+          Informasi Masjid
+        </span>
+        <h2 class="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          Kami Siap Terhubung
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+
+        <!-- ALAMAT -->
+        <article class="rounded-3xl border border-emerald-100 bg-white p-7 shadow-sm sm:p-8">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-2xl text-emerald-800">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <h3 class="mt-6 text-xl font-extrabold text-slate-900">
+            Alamat Masjid
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            {alamat}
+          </p>
+
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center gap-2 rounded-full bg-emerald-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800"
+          >
+            <i class="fa-solid fa-map-location-dot"></i>
+            Petunjuk Lokasi
+          </a>
+        </article>
+
+        <!-- WHATSAPP -->
+        <article class="rounded-3xl border border-emerald-100 bg-white p-7 shadow-sm sm:p-8">
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 text-2xl text-green-700">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+
+          <h3 class="mt-6 text-xl font-extrabold text-slate-900">
+            Hubungi Pengurus
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Untuk informasi dan komunikasi dengan pengurus
+            Masjid Jamik Al Muharram, silakan melalui WhatsApp.
+          </p>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center gap-2 rounded-full bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700"
+          >
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            Hubungi via WhatsApp
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PETA -->
+    <section class="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
+      <div class="mb-7">
+        <span class="text-sm font-bold uppercase tracking-widest text-emerald-700">
+          Lokasi Kami
+        </span>
+        <h2 class="mt-3 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          Temukan Masjid Jamik Al Muharram
+        </h2>
+        <p class="mt-3 text-sm leading-7 text-slate-600">
+          Peta lokasi Masjid Jamik Al Muharram di Desa Bandar Khalipah.
+        </p>
+      </div>
+
+      <div class="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+        <iframe
+          src="https://maps.google.com/maps?q=3.602753083930093,98.74695740397391&z=16&output=embed"
+          width="100%"
+          height="420"
+          style="border:0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Lokasi Masjid Jamik Al Muharram"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="mt-6 text-center">
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-bold text-emerald-800 transition hover:text-amber-600"
+        >
+          Buka di Google Maps
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+    </section>
+
+  </main>
+</MainLayout>

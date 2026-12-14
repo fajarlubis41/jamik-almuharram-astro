@@ -1,0 +1,671 @@
+
+---
+import { getCollection } from "astro:content";
+import MainLayout from "../layouts/MainLayout.astro";
+
+const artikel = await getCollection("artikel");
+
+const artikelTerbaru = artikel
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const formatTanggal = (tanggal: Date) =>
+  new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(tanggal);
+---
+
+<MainLayout
+  title="Mesjid Jamik Al Muharram | Pusat Ibadah dan Kegiatan Umat"
+  description="Website resmi Mesjid Jamik Al Muharram, Deli Serdang, Sumatera Utara. Informasi kegiatan, program masjid, kajian Islam, artikel, dan layanan umat."
+>
+  <main>
+    
+    <!-- HERO -->
+    <section
+      class="relative overflow-hidden bg-emerald-950 bg-cover bg-center text-white"
+      style="background-image: url('/images/hero.webp');"
+    >
+      <!-- Lapisan gelap agar teks terbaca -->
+      <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/95 via-emerald-950/75 to-emerald-950/50"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
+
+        <!-- KONTEN KIRI -->
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-white/10 px-4 py-2 text-sm font-semibold text-amber-200 backdrop-blur">
+            <i class="fa-solid fa-star-and-crescent"></i>
+            Rumah Ibadah • Pusat Umat
+          </span>
+
+          <h1 class="mt-7 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+            Memakmurkan Masjid,
+            <span class="block text-amber-300">Menguatkan Umat.</span>
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-8 text-emerald-50 sm:text-lg">
+            Selamat datang di website resmi Mesjid Jamik Al Muharram.
+            Mari bersama menumbuhkan iman, mempererat ukhuwah, dan
+            memakmurkan rumah Allah.
+          </p>
+
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a
+              href="#jadwal-shalat"
+              class="rounded-full bg-amber-400 px-6 py-3 font-bold text-emerald-950 shadow-lg transition hover:-translate-y-1 hover:bg-amber-300"
+            >
+              <i class="fa-solid fa-clock mr-2"></i>
+              Lihat Jadwal Shalat
+            </a>
+
+            <a
+              href="/program"
+              class="rounded-full border border-white/40 bg-white/10 px-6 py-3 font-semibold backdrop-blur transition hover:bg-white/20"
+            >
+              <i class="fa-solid fa-calendar-days mr-2"></i>
+              Agenda Masjid
+            </a>
+          </div>
+        </div>
+
+        <!-- PANEL WAKTU -->
+        <div class="rounded-3xl border border-white/20 bg-emerald-950/45 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+          <p class="text-sm font-bold uppercase tracking-[.2em] text-emerald-100">
+            <i class="fa-solid fa-clock mr-2 text-amber-300"></i>
+            Waktu Sekarang
+          </p>
+
+          <div
+            id="hero-clock"
+            class="mt-3 text-5xl font-extrabold tracking-tight text-white sm:text-6xl"
+          >
+            00.00.00
+          </div>
+
+          <div class="mt-7 grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-black/20 p-4">
+              <p class="text-xs font-semibold text-emerald-100">
+                Tanggal Masehi
+              </p>
+              <p id="hero-date-masehi" class="mt-2 font-bold leading-6 text-white">
+                Memuat tanggal...
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-black/20 p-4">
+              <p class="text-xs font-semibold text-emerald-100">
+                Tanggal Hijriah
+              </p>
+              <p id="hero-date-hijriah" class="mt-2 font-bold leading-6 text-white">
+                Memuat tanggal...
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center gap-3 border-t border-white/20 pt-5 text-sm text-emerald-100">
+            <i class="fa-solid fa-location-dot text-lg text-amber-300"></i>
+            <span>Deli Serdang • Sumatera Utara</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- JAM DAN TANGGAL HERO -->
+    <script>
+      const clockElement = document.getElementById("hero-clock");
+      const masehiElement = document.getElementById("hero-date-masehi");
+      const hijriahElement = document.getElementById("hero-date-hijriah");
+
+      function updateHeroClock() {
+        const now = new Date();
+
+        if (clockElement) {
+          clockElement.textContent = new Intl.DateTimeFormat("id-ID", {
+            timeZone: "Asia/Jakarta",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hourCycle: "h23",
+          }).format(now).replace(/:/g, ".");
+        }
+
+        if (masehiElement) {
+          masehiElement.textContent = new Intl.DateTimeFormat("id-ID", {
+            timeZone: "Asia/Jakarta",
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }).format(now);
+        }
+
+        if (hijriahElement) {
+          hijriahElement.textContent = new Intl.DateTimeFormat("id-ID", {
+            timeZone: "Asia/Jakarta",
+            calendar: "islamic-umalqura",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }).format(now);
+        }
+      }
+
+      updateHeroClock();
+      setInterval(updateHeroClock, 1000);
+    </script>
+
+    <!-- MENU CEPAT -->
+    <section class="relative z-10 mx-auto -mt-8 max-w-7xl px-5 sm:px-8">
+      <div class="grid grid-cols-2 gap-3 rounded-2xl border border-emerald-100 bg-white p-4 shadow-xl sm:grid-cols-4 sm:p-6">
+        {[
+          { icon: "fa-users", title: "Profil Masjid", url: "/profil" },
+          { icon: "fa-calendar-days", title: "Program", url: "/program" },
+          { icon: "fa-images", title: "Galeri", url: "/galeri" },
+          { icon: "fa-book-open", title: "Artikel", url: "/artikel" },
+        ].map((item) => (
+          <a href={item.url} class="group flex items-center gap-3 rounded-xl p-3 transition hover:bg-emerald-50">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-lg text-emerald-800 transition group-hover:bg-emerald-800 group-hover:text-white">
+              <i class={`fa-solid ${item.icon}`}></i>
+            </span>
+            <span class="text-sm font-bold text-slate-800">{item.title}</span>
+          </a>
+        ))}
+      </div>
+    
+    </section>
+
+    <!-- JADWAL SHALAT -->
+    <section id="jadwal-shalat" class="bg-white px-5 py-20 sm:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center">
+          <span class="text-sm font-bold uppercase tracking-widest text-emerald-700">
+            Waktu Ibadah
+          </span>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Jadwal Shalat
+          </h2>
+          <p class="mt-3 text-slate-600">
+            Masjid Jamik Al Muharram
+          </p>
+          <p id="prayer-date" class="mt-2 text-sm font-semibold text-emerald-700">
+            Memuat tanggal...
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {[
+            { name: "Imsak", key: "Imsak", icon: "fa-moon" },
+            { name: "Subuh", key: "Fajr", icon: "fa-cloud-sun" },
+            { name: "Dzuhur", key: "Dhuhr", icon: "fa-sun" },
+            { name: "Ashar", key: "Asr", icon: "fa-cloud-sun" },
+            { name: "Magrib", key: "Maghrib", icon: "fa-sunset" },
+            { name: "Isya", key: "Isha", icon: "fa-moon" },
+          ].map((prayer) => (
+            <div
+              data-prayer={prayer.key}
+              class="prayer-card rounded-2xl border border-emerald-100 bg-emerald-50 p-5 text-center transition"
+            >
+              <i class={`fa-solid ${prayer.icon} text-2xl text-emerald-700`}></i>
+              <h3 class="mt-3 font-bold text-slate-800">{prayer.name}</h3>
+              <p
+                data-time
+                class="mt-2 text-2xl font-extrabold text-emerald-900"
+              >
+                --:--
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <p
+          id="prayer-status"
+          class="mt-6 text-center text-sm text-slate-500"
+          aria-live="polite"
+        >
+          Sedang mengambil jadwal shalat...
+        </p>
+      </div>
+    </section>
+
+
+    <!-- COUNTDOWN RAMADAN -->
+    <section class="bg-emerald-950 px-5 py-20 sm:px-8">
+      <div class="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-emerald-700/60 bg-gradient-to-br from-emerald-900 via-emerald-950 to-emerald-900 p-7 text-center shadow-2xl sm:p-12">
+
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/15 text-4xl text-amber-300">
+          <i class="fa-solid fa-moon"></i>
+        </div>
+
+        <p class="mt-6 text-sm font-bold uppercase tracking-[.25em] text-amber-300">
+          Menuju Bulan Suci
+        </p>
+
+        <h2 class="mt-3 text-3xl font-extrabold text-white sm:text-5xl">
+          Ramadan 1448 H
+        </h2>
+
+        <p class="mx-auto mt-4 max-w-xl leading-7 text-emerald-100">
+          Persiapkan hati, perbanyak amal, dan sambut bulan penuh berkah
+          dengan penuh rasa syukur.
+        </p>
+
+        <div class="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+
+          {["Hari", "Jam", "Menit", "Detik"].map((label, index) => (
+            <div class="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
+              <div
+                data-ramadan-count={index}
+                class="text-4xl font-extrabold text-amber-300 sm:text-5xl"
+              >
+                00
+              </div>
+              <p class="mt-2 text-sm font-semibold text-emerald-100">
+                {label}
+              </p>
+            </div>
+          ))}
+
+        </div>
+
+        <p
+          id="ramadan-message"
+          class="mt-8 text-sm font-medium text-emerald-200"
+          aria-live="polite"
+        >
+          Semoga Allah mempertemukan kita dengan bulan Ramadan.
+        </p>
+
+        <p class="mt-3 text-xs text-emerald-400">
+          Perkiraan awal Ramadan: 8 Februari 2027
+        </p>
+
+      </div>
+    </section>
+
+    <!-- SCRIPT COUNTDOWN RAMADAN -->
+    <script>
+      const ramadanTarget = new Date(
+        "2027-02-08T00:00:00+07:00"
+      ).getTime();
+
+      const ramadanCounters = document.querySelectorAll(
+        "[data-ramadan-count]"
+      );
+
+      const ramadanMessage = document.getElementById(
+        "ramadan-message"
+      );
+
+      function updateRamadanCountdown() {
+        const now = Date.now();
+        const distance = ramadanTarget - now;
+
+        if (distance <= 0) {
+          ramadanCounters.forEach((counter) => {
+            counter.textContent = "00";
+          });
+
+          if (ramadanMessage) {
+            ramadanMessage.textContent =
+              "Selamat menunaikan ibadah puasa Ramadan 1448 H.";
+          }
+
+          clearInterval(ramadanInterval);
+          return;
+        }
+
+        const day = Math.floor(
+          distance / (1000 * 60 * 60 * 24)
+        );
+
+        const hour = Math.floor(
+          (distance / (1000 * 60 * 60)) % 24
+        );
+
+        const minute = Math.floor(
+          (distance / (1000 * 60)) % 60
+        );
+
+        const second = Math.floor(
+          (distance / 1000) % 60
+        );
+
+        const values = [day, hour, minute, second];
+
+        ramadanCounters.forEach((counter, index) => {
+          counter.textContent = String(values[index]).padStart(2, "0");
+        });
+      }
+
+      updateRamadanCountdown();
+
+      const ramadanInterval = setInterval(
+        updateRamadanCountdown,
+        1000
+      );
+    </script>
+
+
+    <style>
+      .prayer-card.next-prayer {
+        border-color: #047857;
+        background-color: #064e3b;
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgb(6 78 59 / 15%);
+      }
+
+      .prayer-card.next-prayer h3,
+      .prayer-card.next-prayer [data-time],
+      .prayer-card.next-prayer i {
+        color: white;
+      }
+    </style>
+
+    <script>
+      const latitude = 3.602753083930093;
+      const longitude = 98.74695740397391;
+      const timezone = "Asia/Jakarta";
+
+      const prayerOrder = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+
+      const prayerDate = document.getElementById("prayer-date");
+      const prayerStatus = document.getElementById("prayer-status");
+
+      function getJakartaDate() {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: timezone,
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+        }).formatToParts(new Date());
+
+        const day = parts.find((part) => part.type === "day")?.value;
+        const month = parts.find((part) => part.type === "month")?.value;
+        const year = parts.find((part) => part.type === "year")?.value;
+
+        return {
+          apiDate: `${day}-${month}-${year}`,
+          displayDate: new Intl.DateTimeFormat("id-ID", {
+            timeZone: timezone,
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }).format(new Date()),
+        };
+      }
+
+      function highlightNextPrayer(
+		timings: Record<string, string>
+	) {
+        document.querySelectorAll(".prayer-card").forEach((card) => {
+          card.classList.remove("next-prayer");
+        });
+
+        const nowParts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: timezone,
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+        }).formatToParts(new Date());
+
+        const currentMinutes =
+          Number(nowParts.find((part) => part.type === "hour")?.value) * 60 +
+          Number(nowParts.find((part) => part.type === "minute")?.value);
+
+        let nextPrayer = prayerOrder.find((key) => {
+          const [hour, minute] = timings[key].split(":").map(Number);
+          return hour * 60 + minute > currentMinutes;
+        });
+
+        if (!nextPrayer) nextPrayer = "Fajr";
+
+        document
+          .querySelector(`[data-prayer="${nextPrayer}"]`)
+          ?.classList.add("next-prayer");
+      }
+
+      async function loadPrayerTimes() {
+        try {
+          const date = getJakartaDate();
+          const url =
+            `https://api.aladhan.com/v1/timings/${date.apiDate}` +
+            `?latitude=${latitude}&longitude=${longitude}` +
+            `&method=20&timezonestring=${encodeURIComponent(timezone)}`;
+
+          const response = await fetch(url);
+
+          if (!response.ok) {
+            throw new Error("Gagal mengambil data jadwal.");
+          }
+
+          const result = await response.json();
+
+          if (result.code !== 200 || !result.data?.timings) {
+            throw new Error("Data jadwal tidak tersedia.");
+          }
+
+          const timings = result.data.timings;
+          const prayerKeys = [
+            "Imsak",
+            "Fajr",
+            "Dhuhr",
+            "Asr",
+            "Maghrib",
+            "Isha",
+          ];
+
+          prayerKeys.forEach((key) => {
+            const card = document.querySelector(`[data-prayer="${key}"]`);
+            const timeElement = card?.querySelector("[data-time]");
+            const rawTime = timings[key];
+
+            if (timeElement && rawTime) {
+              timeElement.textContent = rawTime.substring(0, 5);
+            }
+          });
+
+          if (prayerDate) {
+			prayerDate.textContent = date.displayDate;
+		}
+          highlightNextPrayer(timings);
+
+          if (prayerStatus) {
+			prayerStatus.textContent =
+				"Jadwal diperbarui otomatis • Metode Kementerian Agama RI";
+			}
+        } catch (error) {
+          console.error("Jadwal shalat:", error);
+          if (prayerStatus) {
+			prayerStatus.textContent =
+				"Jadwal shalat belum dapat dimuat. Silakan coba beberapa saat lagi.";
+			}
+        }
+      }
+
+      loadPrayerTimes();
+      setInterval(loadPrayerTimes, 30 * 60 * 1000);
+    </script>
+
+    <!-- SAMBUTAN -->
+
+    <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <span class="text-sm font-bold uppercase tracking-widest text-emerald-700">
+            Tentang Kami
+          </span>
+          <h2 class="mt-3 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
+            Masjid sebagai Pusat Ibadah dan Persaudaraan
+          </h2>
+          <div class="mt-5 h-1.5 w-20 rounded-full bg-amber-400"></div>
+          <p class="mt-6 leading-8 text-slate-600">
+            Mesjid Jamik Al Muharram hadir sebagai tempat bagi umat Islam
+            untuk beribadah, memperdalam ilmu agama, serta mempererat
+            ukhuwah Islamiyah.
+          </p>
+          <p class="mt-4 leading-8 text-slate-600">
+            Melalui berbagai kegiatan dan program keumatan, masjid
+            diharapkan menjadi pusat kebaikan yang memberikan manfaat
+            bagi jamaah dan masyarakat sekitar.
+          </p>
+          <a href="/profil" class="mt-7 inline-flex items-center gap-2 font-bold text-emerald-800 hover:text-emerald-600">
+            Mengenal Masjid Kami
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="relative overflow-hidden rounded-3xl bg-emerald-900 p-8 text-white shadow-xl sm:p-12">
+          <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full border-[25px] border-white/5"></div>
+          <i class="fa-solid fa-hands-praying text-5xl text-amber-300"></i>
+          <h3 class="mt-7 text-2xl font-extrabold">Memakmurkan Rumah Allah</h3>
+          <p class="mt-4 leading-8 text-emerald-100">
+            Setiap langkah menuju masjid, setiap ilmu yang dipelajari,
+            dan setiap kebaikan yang dibagikan semoga menjadi jalan
+            untuk meraih ridha Allah SWT.
+          </p>
+          <div class="mt-8 border-t border-white/15 pt-6 text-sm font-semibold text-amber-200">
+            Bersama membangun umat yang beriman dan bertakwa.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM MASJID -->
+    <section class="bg-emerald-50 py-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8">
+        <div class="text-center">
+          <span class="text-sm font-bold uppercase tracking-widest text-emerald-700">
+            Kegiatan Keumatan
+          </span>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Program Masjid
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">
+            Berbagai kegiatan untuk meningkatkan keimanan, memperluas
+            wawasan keislaman, dan mempererat kebersamaan jamaah.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {[
+            {
+              icon: "fa-book-quran",
+              title: "Magrib Mengaji",
+              text: "Menghidupkan waktu setelah Magrib dengan membaca dan mempelajari Al-Qur'an.",
+            },
+            {
+              icon: "fa-chalkboard-user",
+              title: "Kajian Islam",
+              text: "Menambah pengetahuan agama dan mengambil hikmah dari kajian keislaman.",
+            },
+            {
+              icon: "fa-people-group",
+              title: "Kegiatan Jamaah",
+              text: "Membangun kepedulian, kebersamaan, dan semangat gotong royong umat.",
+            },
+          ].map((item) => (
+            <article class="rounded-2xl border border-emerald-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-2xl text-emerald-800">
+                <i class={`fa-solid ${item.icon}`}></i>
+              </div>
+              <h3 class="mt-6 text-xl font-extrabold text-slate-900">{item.title}</h3>
+              <p class="mt-3 leading-7 text-slate-600">{item.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-10 text-center">
+          <a href="/program" class="inline-flex items-center gap-2 rounded-full bg-emerald-900 px-7 py-3 font-bold text-white transition hover:bg-emerald-800">
+            Lihat Semua Program
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARTIKEL TERBARU -->
+    <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-sm font-bold uppercase tracking-widest text-emerald-700">
+            Wawasan dan Renungan
+          </span>
+          <h2 class="mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            Artikel dan Kajian
+          </h2>
+          <p class="mt-3 max-w-xl leading-7 text-slate-600">
+            Menambah ilmu, memperkuat iman, dan mengambil hikmah
+            melalui tulisan yang bermanfaat.
+          </p>
+        </div>
+        <a href="/artikel" class="font-bold text-emerald-800 hover:text-emerald-600">
+          Semua Artikel <i class="fa-solid fa-arrow-right ml-1"></i>
+        </a>
+      </div>
+
+      {artikelTerbaru.length > 0 ? (
+        <div class="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {artikelTerbaru.map((item) => (
+            <article class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+              <a href={`/artikel/${item.id}`} class="block overflow-hidden bg-emerald-50">
+                <img
+                  src={item.data.image}
+                  alt={item.data.title}
+                  loading="lazy"
+                  class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              </a>
+              <div class="p-6">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-emerald-700">
+                  <span>{item.data.category}</span>
+                  <span class="text-slate-300">•</span>
+                  <time datetime={item.data.date.toISOString()}>
+                    {formatTanggal(item.data.date)}
+                  </time>
+                </div>
+                <h3 class="mt-4 text-xl font-extrabold leading-snug text-slate-900">
+                  <a href={`/artikel/${item.id}`} class="transition hover:text-emerald-800">
+                    {item.data.title}
+                  </a>
+                </h3>
+                <p class="mt-3 line-clamp-3 leading-7 text-slate-600">
+                  {item.data.description}
+                </p>
+                <a href={`/artikel/${item.id}`} class="mt-5 inline-flex items-center gap-2 font-bold text-emerald-800 hover:text-emerald-600">
+                  Baca Selengkapnya
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="mt-10 rounded-2xl bg-slate-50 p-8 text-center text-slate-500">
+          Artikel terbaru akan segera hadir.
+        </p>
+      )}
+    </section>
+
+    <!-- DONASI -->
+    <section class="bg-emerald-950 px-5 py-20 text-white sm:px-8">
+      <div class="mx-auto max-w-5xl text-center">
+        <i class="fa-solid fa-heart text-4xl text-amber-300"></i>
+        <h2 class="mt-5 text-3xl font-extrabold sm:text-4xl">
+          Mari Ambil Bagian dalam Kebaikan
+        </h2>
+        <p class="mx-auto mt-5 max-w-2xl leading-8 text-emerald-100">
+          Dukungan dan infaq jamaah menjadi bagian dari ikhtiar
+          bersama untuk memakmurkan masjid dan mendukung kegiatan umat.
+        </p>
+        <a href="/#donasi" class="mt-8 inline-flex items-center gap-2 rounded-full bg-amber-400 px-8 py-3 font-extrabold text-emerald-950 transition hover:bg-amber-300">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+          Infaq Sekarang
+        </a>
+      </div>
+    </section>
+  </main>
+</MainLayout>

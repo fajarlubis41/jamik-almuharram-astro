@@ -1,0 +1,399 @@
+
+---
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title = "Mesjid Jamik Al Muharram | Pusat Ibadah dan Kegiatan Umat",
+  description = "Website resmi Mesjid Jamik Al Muharram, Deli Serdang, Sumatera Utara. Informasi jadwal salat, kajian, kegiatan, artikel Islam, dan layanan jamaah.",
+  image,
+  type = "website",
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = "https://masjidjamikalmuharram.com";
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const socialImage = image
+  ? new URL(image, siteUrl).href
+  : undefined;
+
+const navigation = [
+  { label: "Beranda", href: "/" },
+  { label: "Profil Masjid", href: "/profil" },
+  { label: "Program", href: "/program" },
+  { label: "Galeri", href: "/galeri" },
+  { label: "Artikel", href: "/artikel" },
+  { label: "Kontak", href: "/kontak" },
+];
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#064e3b" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="canonical" href={canonicalURL.href} />
+
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Mesjid Jamik Al Muharram" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={type} />
+  <meta property="og:url" content={canonicalURL.href} />
+  {socialImage && <meta property="og:image" content={socialImage} />}
+
+  <!-- TWITTER CARD -->
+  <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  {socialImage && <meta name="twitter:image" content={socialImage} />}
+
+  <!-- PERFORMANCE -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+  <!-- FONT -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ICON -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <!-- TAILWIND -->
+  <script is:inline src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color .25s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: #fbbf24;
+      transition: width .25s ease;
+    }
+
+    .nav-link:hover {
+      color: #fcd34d;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .mobile-link {
+      display: block;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .mobile-link:hover {
+      background: rgba(255,255,255,.1);
+      color: #fcd34d;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-emerald-950/95 text-white shadow-lg backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+
+      <!-- LOGO -->
+      <a href="/" class="group flex shrink-0 items-center gap-3" aria-label="Mesjid Jamik Al Muharram - Beranda">
+        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-xl text-emerald-950 shadow-md transition group-hover:scale-105">
+          <i class="fa-solid fa-mosque"></i>
+        </span>
+
+        <span class="leading-tight">
+          <strong class="block text-sm font-extrabold tracking-wide sm:text-base">
+            MESJID JAMIK
+          </strong>
+          <span class="mt-1 block text-xs font-medium tracking-wider text-emerald-200">
+            AL MUHARRAM
+          </span>
+        </span>
+      </a>
+
+      <!-- DESKTOP NAVIGATION -->
+      
+<nav aria-label="Navigasi utama" class="hidden items-center gap-6 lg:flex">
+  {navigation.map((item) => (
+    item.label === "Profil Masjid" ? (
+      <details class="group relative">
+        <summary class="nav-link flex cursor-pointer list-none items-center gap-2 whitespace-nowrap text-sm font-semibold">
+          Profil Masjid
+          <i class="fa-solid fa-chevron-down text-xs transition group-open:rotate-180"></i>
+        </summary>
+
+        <div class="absolute left-0 top-full z-50 mt-4 w-56 rounded-xl border border-emerald-800 bg-emerald-950 p-2 shadow-xl">
+          <a
+            href="/profil/"
+            class="block rounded-lg px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 hover:text-amber-300"
+          >
+            Profil Masjid
+          </a>
+          <a
+            href="/profil/pengurus/"
+            class="block rounded-lg px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800 hover:text-amber-300"
+          >
+            Susunan Pengurus
+          </a>
+        </div>
+      </details>
+    ) : (
+      <a
+        href={item.href}
+        aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+        class="nav-link whitespace-nowrap text-sm font-semibold"
+      >
+        {item.label}
+      </a>
+    )
+  ))}
+</nav>
+
+      <!-- DESKTOP DONATION -->
+      <a
+        href="/donasi"
+        class="hidden shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 to-amber-400 px-5 py-3 text-sm font-extrabold text-emerald-950 shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:inline-flex"
+      >
+        <i class="fa-solid fa-heart"></i>
+        Infaq Sekarang
+      </a>
+
+      <!-- MOBILE MENU BUTTON -->
+      <button
+        id="mobileMenuButton"
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 text-xl transition hover:bg-white/10 lg:hidden"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+      </button>
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <div
+      id="mobileMenu"
+      class="hidden border-t border-white/10 bg-emerald-950 px-5 pb-5 pt-3 lg:hidden"
+    >
+      <nav aria-label="Navigasi mobile" class="mx-auto grid max-w-7xl gap-1">
+        
+{navigation.map((item) => (
+  item.label === "Profil Masjid" ? (
+    <details class="rounded-xl">
+      <summary class="mobile-link flex cursor-pointer list-none items-center justify-between">
+        Profil Masjid
+        <i class="fa-solid fa-chevron-down text-xs"></i>
+      </summary>
+
+      <div class="ml-4 border-l border-emerald-700 pl-3">
+        <a href="/profil/" class="mobile-link text-emerald-100">
+          Profil Masjid
+        </a>
+        <a href="/profil/pengurus/" class="mobile-link text-emerald-100">
+          Susunan Pengurus
+        </a>
+      </div>
+    </details>
+  ) : (
+    <a
+      href={item.href}
+      aria-current={Astro.url.pathname === item.href ? "page" : undefined}
+      class="mobile-link"
+    >
+      {item.label}
+    </a>
+  )
+))}
+
+        <a
+          href="/donasi"
+          class="mt-3 flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-5 py-3 font-bold text-emerald-950 transition hover:bg-amber-300"
+        >
+          <i class="fa-solid fa-heart"></i>
+          Infaq Sekarang
+        </a>
+      </nav>
+    </div>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <slot />
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 bg-gradient-to-br from-emerald-950 via-emerald-950 to-slate-950 text-slate-300">
+
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-2 lg:grid-cols-4">
+
+      <!-- BRAND -->
+      <div class="lg:col-span-2">
+        <a href="/" class="inline-flex items-center gap-3">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-400 text-xl text-emerald-950">
+            <i class="fa-solid fa-mosque"></i>
+          </span>
+
+          <span>
+            <strong class="block font-extrabold text-white">
+              MESJID JAMIK AL MUHARRAM
+            </strong>
+            <span class="text-xs text-emerald-300">
+              Memakmurkan Masjid, Menguatkan Umat
+            </span>
+          </span>
+        </a>
+
+        <p class="mt-5 max-w-md text-sm leading-7 text-emerald-100/70">
+          Menjadi pusat ibadah, pendidikan, ukhuwah Islamiyah,
+          dan kegiatan sosial yang memberikan manfaat bagi umat.
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div>
+        <h2 class="mb-5 font-bold text-white">Jelajahi Website</h2>
+
+        <ul class="space-y-3 text-sm">
+          {navigation.map((item) => (
+            <li>
+              <a href={item.href} class="transition hover:text-amber-300">
+                <i class="fa-solid fa-angle-right mr-2 text-amber-400"></i>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div>
+        <h2 class="mb-5 font-bold text-white">Hubungi Kami</h2>
+
+        <ul class="space-y-4 text-sm leading-6">
+          <li class="flex items-start gap-3">
+            <i class="fa-solid fa-location-dot mt-1 text-amber-400"></i>
+            <span>
+              Jl. M. Yakub Lubis, Medan, Sumatera Utara 20371
+            </span>
+          </li>
+
+          <li class="flex items-center gap-3">
+            <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+            <a href="https://wa.me/6281376344243" target="_blank" rel="noopener noreferrer" class="transition hover:text-amber-300">
+              Hubungi Takmir Masjid
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="border-t border-white/10">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
+        <p>
+          © {new Date().getFullYear()} Mesjid Jamik Al Muharram.
+          Seluruh hak cipta dilindungi.
+        </p>
+
+        <p class="text-emerald-300">
+          Memakmurkan Masjid, Menguatkan Umat.
+        </p>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- MOBILE MENU SCRIPT -->
+  <script>
+    const menuButton = document.querySelector<HTMLButtonElement>('#mobileMenuButton');
+    const mobileMenu = document.querySelector<HTMLDivElement>('#mobileMenu');
+    const menuIcon = document.querySelector<HTMLElement>('#mobileMenuIcon');
+
+    menuButton?.addEventListener('click', () => {
+      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+
+      menuButton.setAttribute('aria-expanded', String(!isExpanded));
+      menuButton.setAttribute(
+        'aria-label',
+        isExpanded ? 'Buka menu navigasi' : 'Tutup menu navigasi'
+      );
+
+      mobileMenu?.classList.toggle('hidden', isExpanded);
+
+      if (menuIcon) {
+        menuIcon.classList.toggle('fa-bars', isExpanded);
+        menuIcon.classList.toggle('fa-xmark', !isExpanded);
+      }
+    });
+
+    mobileMenu?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuButton?.setAttribute('aria-expanded', 'false');
+        menuButton?.setAttribute('aria-label', 'Buka menu navigasi');
+
+        menuIcon?.classList.remove('fa-xmark');
+        menuIcon?.classList.add('fa-bars');
+      });
+    });
+  </script>
+
+</body>
+</html>
