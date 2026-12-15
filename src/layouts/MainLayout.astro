@@ -21,7 +21,52 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl);
 const socialImage = image
   ? new URL(image, siteUrl).href
   : undefined;
+// BREADCRUMB
+const breadcrumbLabels: Record<string, string> = {
+  profil: "Profil Masjid",
+  pengurus: "Susunan Pengurus",
+  program: "Program",
+  galeri: "Galeri",
+  kegiatan: "Kegiatan",
+  artikel: "Artikel",
+  kontak: "Kontak",
+  donasi: "Donasi",
+};
 
+const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
+
+const breadcrumbItems = pathSegments.length
+  ? [
+      {
+        name: "Beranda",
+        url: `${siteUrl}/`,
+      },
+      ...pathSegments.map((segment, index) => {
+        const isLast = index === pathSegments.length - 1;
+
+        const name = isLast
+          ? title.split("|")[0].trim()
+          : breadcrumbLabels[segment] ||
+            segment.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+
+        return {
+          name,
+          url: `${siteUrl}/${pathSegments.slice(0, index + 1).join("/")}/`,
+        };
+      }),
+    ]
+  : [];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbItems.map((item, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": item.name,
+    "item": item.url,
+  })),
+};
 const navigation = [
   { label: "Beranda", href: "/" },
   { label: "Profil Masjid", href: "/profil" },
@@ -140,6 +185,12 @@ const navigation = [
       }
     }
   </style>
+  {breadcrumbItems.length > 0 && (
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(breadcrumbSchema)}
+  />
+)}
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
@@ -270,7 +321,43 @@ const navigation = [
       </nav>
     </div>
 
-  </header>
+    </header>
+
+  <!-- BREADCRUMB -->
+  {breadcrumbItems.length > 0 && (
+    <nav
+      aria-label="Breadcrumb"
+      class="border-b border-emerald-100 bg-white"
+    >
+      <div class="mx-auto max-w-7xl px-5 py-4 sm:px-8">
+        <ol class="flex flex-wrap items-center gap-2 text-sm">
+          {breadcrumbItems.map((item, index) => (
+            <li class="flex items-center gap-2">
+              {index > 0 && (
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+              )}
+
+              {index === breadcrumbItems.length - 1 ? (
+                <span
+                  class="font-semibold text-emerald-800"
+                  aria-current="page"
+                >
+                  {item.name}
+                </span>
+              ) : (
+                <a
+                  href={item.url.replace(siteUrl, "")}
+                  class="text-slate-500 transition hover:text-emerald-700"
+                >
+                  {item.name}
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </nav>
+  )}
 
   <!-- MAIN CONTENT -->
   <main>
