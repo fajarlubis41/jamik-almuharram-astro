@@ -140,21 +140,73 @@ const formatTanggal = (tanggal: Date) =>
             month: "long",
             year: "numeric",
           }).format(now);
-        }
+          }
 
-        if (hijriahElement) {
-          hijriahElement.textContent = new Intl.DateTimeFormat("id-ID", {
-            timeZone: "Asia/Jakarta",
-            calendar: "islamic-umalqura",
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          }).format(now);
-        }
       }
 
       updateHeroClock();
+
+      async function updateHijriDate() {
+        if (!hijriahElement) return;
+
+        try {
+          const parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Jakarta",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          }).formatToParts(new Date());
+
+          const day = parts.find(p => p.type === "day")?.value;
+          const month = parts.find(p => p.type === "month")?.value;
+          const year = parts.find(p => p.type === "year")?.value;
+
+          const gregorianDate = `${day}-${month}-${year}`;
+
+          const response = await fetch(
+            `https://api.aladhan.com/v1/gToH/${gregorianDate}?calendarMethod=UAQ`
+          );
+
+          if (!response.ok) {
+            throw new Error("Gagal mengambil tanggal Hijriah");
+          }
+
+          const result = await response.json();
+
+          if (result.code !== 200 || !result.data?.hijri) {
+            throw new Error("Data Hijriah tidak tersedia");
+          }
+
+          const hijri = result.data.hijri;
+
+          const namaBulan = [
+            "Muharram",
+            "Safar",
+            "Rabiul Awal",
+            "Rabiul Akhir",
+            "Jumadil Awal",
+            "Jumadil Akhir",
+            "Rajab",
+            "Syaban",
+            "Ramadan",
+            "Syawal",
+            "Dzulqaidah",
+            "Dzulhijjah",
+          ];
+
+          hijriahElement.textContent =
+            `${hijri.day} ${hijri.month.en} ${hijri.year} H`;
+
+        } catch (error) {
+          console.error("Tanggal Hijriah:", error);
+          hijriahElement.textContent = "Tanggal Hijriah belum tersedia";
+        }
+      }
+
+      updateHijriDate();
       setInterval(updateHeroClock, 1000);
+      setInterval(updateHijriDate, 60 * 60 * 1000);
+
     </script>
 
     <!-- MENU CEPAT -->
