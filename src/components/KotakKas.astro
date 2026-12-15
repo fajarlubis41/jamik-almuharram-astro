@@ -1,0 +1,329 @@
+
+<section class="cash-card" id="kotak-kas">
+  <div class="cash-heading">
+    <div>
+      <span class="cash-eyebrow">TRANSPARANSI KEUANGAN</span>
+      <h2>Kotak Kas Masjid</h2>
+      <p>Ringkasan keuangan Masjid Jamik Al Muharram</p>
+    </div>
+    <span class="cash-badge">● Transparan</span>
+  </div>
+
+  <div class="cash-balance">
+    <span>Saldo Kas Saat Ini</span>
+    <strong id="cashBalance">Memuat...</strong>
+    <small>Akumulasi pemasukan dikurangi pengeluaran</small>
+  </div>
+
+  <div class="cash-summary">
+    <div class="cash-item">
+      <div class="cash-icon income-icon">↓</div>
+      <span>Total Pemasukan</span>
+      <strong id="cashIncome">Memuat...</strong>
+      <small>Uang masuk</small>
+    </div>
+
+    <div class="cash-item">
+      <div class="cash-icon expense-icon">↑</div>
+      <span>Total Pengeluaran</span>
+      <strong id="cashExpense">Memuat...</strong>
+      <small>Uang keluar</small>
+    </div>
+  </div>
+
+  <p class="cash-updated" id="financeUpdated" aria-live="polite">
+    Menghubungkan ke Google Sheets...
+  </p>
+</section>
+
+<style>
+  .cash-card {
+    background: #064e3b;
+    color: #fff;
+    padding: 28px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  }
+
+  .cash-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .cash-eyebrow {
+    color: #fcd34d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .cash-heading h2 {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 7px 0;
+  }
+
+  .cash-heading p {
+    color: #d1fae5;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .cash-badge {
+    background: rgba(255,255,255,.12);
+    color: #d1fae5;
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cash-balance {
+    margin-top: 26px;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.07);
+    border-radius: 18px;
+  }
+
+  .cash-balance span,
+  .cash-balance small {
+    display: block;
+    color: #d1fae5;
+    font-size: 13px;
+  }
+
+  .cash-balance strong {
+    display: block;
+    color: #fcd34d;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 900;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cash-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .cash-item {
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.1);
+    min-width: 0;
+  }
+
+  .cash-icon {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .income-icon {
+    color: #a7f3d0;
+    background: rgba(16,185,129,.2);
+  }
+
+  .expense-icon {
+    color: #fecaca;
+    background: rgba(239,68,68,.2);
+  }
+
+  .cash-item span,
+  .cash-item small {
+    display: block;
+    color: #d1fae5;
+    font-size: 12px;
+  }
+
+  .cash-item strong {
+    display: block;
+    font-size: clamp(17px, 3vw, 22px);
+    font-weight: 800;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cash-updated {
+    color: #a7f3d0;
+    font-size: 11px;
+    margin: 20px 0 0;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    .cash-card {
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    .cash-summary {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const publishedId =
+    "2PACX-1vTvdjFJZs8uAatVRy_0uh5cn27bWcCXu-9KGyg0s1PfX2x7YngnC54z8EhFsUjbxz1-12Au8ZjAAifd";
+
+  const financeGid = "466274939";
+
+  function publishedCsvUrl() {
+    return `https://docs.google.com/spreadsheets/d/e/${publishedId}/pub?gid=${financeGid}&single=true&output=csv`;
+  }
+
+  function parseCSV(csv) {
+    const rows = [];
+    let row = [];
+    let field = "";
+    let quoted = false;
+
+    for (let i = 0; i < csv.length; i++) {
+      const char = csv[i];
+      const next = csv[i + 1];
+
+      if (char === '"' && quoted && next === '"') {
+        field += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = !quoted;
+      } else if (char === "," && !quoted) {
+        row.push(field);
+        field = "";
+      } else if ((char === "\n" || char === "\r") && !quoted) {
+        if (char === "\r" && next === "\n") i++;
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = "";
+      } else {
+        field += char;
+      }
+    }
+
+    if (field.length || row.length) {
+      row.push(field);
+      rows.push(row);
+    }
+
+    const headers = (rows.shift() || [])
+      .map(h => h.trim().replace(/^\uFEFF/, ""));
+
+    return rows
+      .filter(r => r.some(v => String(v).trim() !== ""))
+      .map(values => {
+        const item = {};
+        headers.forEach((header, index) => {
+          item[header] = values[index] ?? "";
+        });
+        return item;
+      });
+  }
+
+  function parseAmount(value) {
+    return Number(
+      String(value ?? 0)
+        .replace(/[^\d,-]/g, "")
+        .replace(",", ".")
+    ) || 0;
+  }
+
+  function formatRupiah(value) {
+    return new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0
+    }).format(Number(value) || 0);
+  }
+
+  function normalizeSheetDate(value) {
+    const raw = String(value ?? "").trim();
+
+    let m = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+    if (m) {
+      return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    }
+
+    m = raw.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+    if (m) {
+      return `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+    }
+
+    const parsed = new Date(raw);
+
+    return Number.isNaN(parsed.getTime())
+      ? raw
+      : `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
+  }
+
+  async function loadFinance() {
+    const balanceEl = document.getElementById("cashBalance");
+    const incomeEl = document.getElementById("cashIncome");
+    const expenseEl = document.getElementById("cashExpense");
+    const updatedEl = document.getElementById("financeUpdated");
+
+    if (!balanceEl || !incomeEl || !expenseEl || !updatedEl) return;
+
+    try {
+      const response = await fetch(publishedCsvUrl());
+
+      if (!response.ok) {
+        throw new Error(`Google Sheets HTTP ${response.status}`);
+      }
+
+      const rows = parseCSV(await response.text());
+
+      let income = 0;
+      let expense = 0;
+      let latestDate = "";
+
+      rows.forEach(row => {
+        const date = normalizeSheetDate(row.Tanggal);
+        const amount = parseAmount(row.Nominal);
+        const type = String(row.Jenis || "").toLowerCase();
+
+        if (type.includes("pemasukan")) {
+          income += amount;
+        } else if (type.includes("pengeluaran")) {
+          expense += amount;
+        }
+
+        if (date && date > latestDate) {
+          latestDate = date;
+        }
+      });
+
+      balanceEl.textContent = formatRupiah(income - expense);
+      incomeEl.textContent = formatRupiah(income);
+      expenseEl.textContent = formatRupiah(expense);
+
+      updatedEl.textContent = latestDate
+        ? `Data akumulatif sampai ${latestDate} • diperbarui dari Google Sheets`
+        : "Belum ada data keuangan.";
+    } catch (error) {
+      console.warn("Keuangan Google Sheets belum tersedia:", error);
+
+      balanceEl.textContent = "Belum tersedia";
+      incomeEl.textContent = "Belum tersedia";
+      expenseEl.textContent = "Belum tersedia";
+
+      updatedEl.textContent =
+        "Data keuangan gagal dimuat. Periksa publikasi tab Keuangan dan koneksi internet.";
+    }
+  }
+
+  loadFinance();
+</script>
