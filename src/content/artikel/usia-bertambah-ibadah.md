@@ -5,7 +5,7 @@ date: 2026-12-14
 category: "Renungan Islam"
 description: "Bertambahnya usia seharusnya menjadi momentum untuk meningkatkan kualitas ibadah, memperkuat iman dan ketakwaan, serta semakin mendekatkan diri kepada Allah SWT."
 image: "/images/artikel/usia-bertambah-ibadah.webp"
-author: "Islamic Studies Club & Manajemen Masjid BSI"
+author: "BKM Mesjid Jamik Al Muharram"
 published: true
 ---
 
